@@ -107,4 +107,8 @@ public non-sealed class Failure<T> implements Try<T> {
                 "thrown=" + thrown +
                 '}';
     }
+
+    public Throwable getThrown(){
+        return thrown;
+    }
 }

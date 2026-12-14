@@ -178,6 +178,29 @@ public sealed interface Try<T> extends Product1<T>, Serializable permits Success
     <U> @Nonnull Try<U> transform(@Nonnull Function<T,Try<U>> ifSuccess,
                                   @Nonnull Function<Throwable, Try<U>> ifFailure);
 
+    /**
+     * Converts a failure into a successful try containing its throwable. A success
+     * is converted into a failure because it has no throwable to extract.
+     */
+    default @Nonnull Try<Throwable> failed() {
+        return transform(
+                ignored -> new Failure<>(new UnsupportedOperationException("Success.failed")),
+                throwable -> new Success<>(throwable));
+    }
+
+    /**
+     * Recovers failures for which the supplied recovery is defined. Failures
+     * outside its domain remain failures, and successes pass through unchanged.
+     */
+    default @Nonnull Try<T> recover(@Nonnull Recovery<T> recovery) {
+        Objects.requireNonNull(recovery, "recovery cannot be null");
+        return transform(
+                Success::new,
+                error -> recovery.isDefinedAt(error)
+                        ? new Success<>(recovery.apply(error))
+                        : new Failure<>(error));
+    }
+
 
     //def fold[U](fa: Throwable => U, fb: T => U): U
     //<U> U fold(Function<Throwable, U> ifFailure, Function<T, U> ifSuccess);

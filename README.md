@@ -31,6 +31,21 @@ void javaPatterns(){
 }
 ```
 
+Recovery
+========
+
+`Recovery` handles only failures for which its condition is true. Other failures
+remain failures.
+
+```java
+Recovery<Integer> recovery = Recovery.of(
+        error -> error instanceof NumberFormatException,
+        error -> 0);
+
+Try<Integer> result = Try.ofCheckedSupplier(() -> Integer.parseInt(input))
+        .recover(recovery);
+```
+
 ThrowControl
 ======
 A challenge of the Try monad is dealing with CheckedExceptions. For example normally
