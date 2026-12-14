@@ -46,6 +46,7 @@ public sealed interface Try<T> extends Product1<T>, Serializable permits Success
         }
     }
 
+
     static <X> @Nonnull Try<X> of(@Nonnull Supplier<X> supplier){
         Objects.requireNonNull(supplier, "supplier can not be null");
         try {
@@ -97,6 +98,41 @@ public sealed interface Try<T> extends Product1<T>, Serializable permits Success
         }
     }
 
+    static @Nonnull Try<Void> ofVoid(Runnable voidFx){
+        Objects.requireNonNull(voidFx, "voidfx can not be null");
+        try {
+            voidFx.run();
+            return new Success<>(null);
+        } catch (Throwable t){
+            return new Failure<>(t);
+        }
+    }
+
+    static @Nonnull Try<Void> ofCheckedVoid(CheckedVoid voidFx){
+        Objects.requireNonNull(voidFx, "checked voidfx can not be null");
+        try {
+            voidFx.apply();
+            return new Success<>(null);
+        } catch (Throwable t){
+            return new Failure<>(t);
+        }
+    }
+
+    static @Nonnull Try<Void> ofCheckedVoid(@Nonnull CheckedVoid voidFx, @Nonnull ThrowControl throwControl){
+        Objects.requireNonNull(voidFx, "checked void can not be null");
+        try {
+            voidFx.apply();
+            return new Success<>(null);
+        } catch (Throwable tr){
+            try {
+                throwControl.handle(tr);
+            } catch (Throwable reallyThrow){
+                throwControl.sneakyThrows(tr);
+            }
+            return new Failure<>(tr);
+        }
+    }
+
     static <X> @Nonnull Try<X> ofCheckedSupplier(@Nonnull CheckedSupplier<X> checked,
                                                  @Nonnull ThrowControl throwControl){
         Objects.requireNonNull(checked, "checked supplier can not be null");
@@ -113,6 +149,7 @@ public sealed interface Try<T> extends Product1<T>, Serializable permits Success
             return new Failure<>(tr);
         }
     }
+
 
 
     boolean isSuccess();
