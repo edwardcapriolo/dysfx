@@ -13,7 +13,7 @@ import java.util.Objects;
  * it needs to be a key. Maybe is three valued.
  * @param <T>
  */
-public interface Maybe<T> extends Product {
+public interface Maybe<T> extends Product<Object> {
 
     static <T> @Nonnull Something<T> definitely(T t){
         return new Something<>(Objects.requireNonNull(t, "this must be supplied"));
@@ -46,4 +46,3 @@ public interface Maybe<T> extends Product {
     }
 
 }
-

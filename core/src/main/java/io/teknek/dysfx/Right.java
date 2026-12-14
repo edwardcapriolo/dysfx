@@ -24,17 +24,12 @@ public non-sealed class Right<L,R> implements Either<L, R>{
 
     @Override
     public boolean contains(R r) {
-        if (right == null && r == null) {
-            return true;
-        }
-        if (right == null) {
-            return false;
-        }
-        return right.equals(r);
+        return Objects.equals(right, r);
     }
 
     @Override
     public void forEach(@Nonnull Consumer<R> action) {
+        Objects.requireNonNull(action, "action must be non null");
         action.accept(right);
     }
 
@@ -59,13 +54,30 @@ public non-sealed class Right<L,R> implements Either<L, R>{
         if (n == 0){
             return right;
         }
-        throw new ArrayIndexOutOfBoundsException("Right has arity of 0 not " +  n);
+        throw new ArrayIndexOutOfBoundsException("Right has arity of 1 not " +  n);
     }
 
     @Override
     public Iterator<R> productIterator() {
         return Either.super.productIterator();
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Right<?, ?> other = (Right<?, ?>) o;
+        return Objects.equals(right, other.right);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(right);
+    }
+
+    @Override
+    public String toString() {
+        return "Right{" +
+                "right=" + right +
+                '}';
+    }
 }
-
-

@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.Objects;
 import java.util.function.Supplier;
 import static io.teknek.dysfx.Either.*;
@@ -61,5 +62,36 @@ public class EitherTest {
         assertTrue(Right(40).exists((p) -> p == 40));
         assertFalse(Right(40).exists((p) -> p == 41));
         assertFalse(Left(new RuntimeException("")).exists(Objects::isNull));
+    }
+
+    @Test
+    void valueSemantics(){
+        Left<String, Integer> left = new Left<>("error");
+        assertEquals(left, new Left<>("error"));
+        assertEquals(left.hashCode(), new Left<>("error").hashCode());
+        assertEquals("Left{left=error}", left.toString());
+
+        Right<String, Integer> right = new Right<>(40);
+        assertEquals(right, new Right<>(40));
+        assertEquals(right.hashCode(), new Right<>(40).hashCode());
+        assertEquals("Right{right=40}", right.toString());
+        assertNotEquals(left, right);
+    }
+
+    @Test
+    void callbacksRejectNull(){
+        Either<String, Integer> left = Left("error");
+        Either<String, Integer> right = Right(40);
+
+        assertThrows(NullPointerException.class, () -> left.forEach(null));
+        assertThrows(NullPointerException.class, () -> right.forEach(null));
+        assertThrows(NullPointerException.class, () -> left.exists(null));
+    }
+
+    @Test
+    public void typeOfRightProduct(){
+        Right<String, Integer> right = Right(40);
+        Iterator<Integer> i = right.productIterator();
+        assertEquals(40, i.next());
     }
 }

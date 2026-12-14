@@ -5,6 +5,7 @@ import io.teknek.dysfx.exception.WrappedThrowable;
 
 import javax.annotation.Nonnull;
 import java.util.Optional;
+import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -99,6 +100,18 @@ public non-sealed class Failure<T> implements Try<T> {
     @Override
     public void forEach(@Nonnull Consumer<T> action) {
         //failures do nothing with action
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Failure<?> failure = (Failure<?>) o;
+        return Objects.equals(thrown, failure.thrown);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(thrown);
     }
 
     @Override

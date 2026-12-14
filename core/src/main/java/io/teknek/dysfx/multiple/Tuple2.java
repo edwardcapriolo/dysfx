@@ -1,8 +1,10 @@
 package io.teknek.dysfx.multiple;
 
-import java.util.Arrays;
+import java.io.Serializable;
 
-public class Tuple2<T1,T2> extends Tuple1<T1> implements Product2<T1,T2>{
+public class Tuple2<T1,T2> extends Tuple1<T1> implements Product2<T1,T2>, Serializable {
+    private static final long serialVersionUID = 1L;
+
 
     public static <X1,X2> Tuple2<X1, X2> of(X1 left, X2 right){
         return new Tuple2<>(left, right);
@@ -26,6 +28,11 @@ public class Tuple2<T1,T2> extends Tuple1<T1> implements Product2<T1,T2>{
 
     public T2 right(){
         return getT2();
+    }
+
+    @Override
+    public String toString() {
+        return "(" + data[0] + "," + data[1] + ")";
     }
 
 }

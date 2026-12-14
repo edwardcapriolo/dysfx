@@ -1,6 +1,7 @@
 package io.teknek.dysfx.tests;
 
 import io.teknek.dysfx.Try;
+import io.teknek.dysfx.Failure;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -26,6 +27,12 @@ public class TryEqualityTest {
     void failureEquals(){
         assertNotEquals(failure1, failure2);
         assertEquals(failure1, failure1);
+
+        RuntimeException exception = new RuntimeException("shared");
+        Try<Integer> sharedFailure1 = new Failure<>(exception);
+        Try<Integer> sharedFailure2 = new Failure<>(exception);
+        assertEquals(sharedFailure1, sharedFailure2);
+        assertEquals(sharedFailure1.hashCode(), sharedFailure2.hashCode());
     }
 
     @Test

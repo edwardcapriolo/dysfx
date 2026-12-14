@@ -46,4 +46,3 @@ public sealed interface Either<L, R> extends Product1, Serializable permits Left
     /* if Left the value of the left if right the value of the right */
     Object get();
 }
-

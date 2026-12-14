@@ -1,9 +1,12 @@
 package io.teknek.dysfx.multiple;
 
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Objects;
 
-public class Tuple1<T1> implements Product1<T1> {
+public class Tuple1<T1> implements Product1<T1>, Serializable {
+    private static final long serialVersionUID = 1L;
+
 
     public static <X> Tuple1<X> of(X t){
         return new Tuple1<>(t);
@@ -37,5 +40,10 @@ public class Tuple1<T1> implements Product1<T1> {
     @Override
     public int hashCode() {
         return Arrays.deepHashCode(this.data);
+    }
+
+    @Override
+    public String toString() {
+        return "(" + data[0] + ")";
     }
 }
